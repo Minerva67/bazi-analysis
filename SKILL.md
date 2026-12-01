@@ -26,7 +26,7 @@ description: 八字（四柱/子平术）分析顾问，把命理当一门有源
 ### 0. 排盘（必须用程序，不手算）
 
 ```bash
-python3 scripts/paipan.py 1998-08-02 07:13 女 --lng 120.15
+python3 ~/.claude/skills/bazi-analysis/scripts/paipan.py 1998-08-02 07:13 女 --lng 120.15
 ```
 
 - 要问出生地。有经度就校正真太阳时（经度差×4 分钟+均时差），程序会提示离时辰交界 ≤5 分钟的情况，这时两个时柱都排出来对照
