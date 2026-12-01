@@ -18,7 +18,9 @@ description: 八字（四柱/子平术）分析顾问，把命理当一门有源
 | `references/study-yuanhai-sanming.md` | 渊海十八格与喜忌篇/继善篇、三命通会十神命名原理/纳音/六亲/性情、神峰病药说/动静说/盖头说 |
 | `references/study-liuqin-yingqi.md` | 六亲配法（新旧之争）、应期：伏吟反吟、岁运并临、墓库逢冲、引动填实 |
 | `references/study-mangpai.md` | 盲派宾主体用做功象法；**多为网络转述，§5 列了哪些缺文献** |
-| `references/sources/` | 原文：子平真诠全 48 篇、滴天髓辑要全本+阐微、穷通宝鉴全本、三命通会/神峰/渊海关键篇。**引用前到这里 grep 核对原句** |
+| `references/cases/RULES.md` | **任铁樵推理规则总表**（29 条＋俗说否定清单），由 513 命例归纳。推理卡住、要判断冲合墓库从化六亲岁运时先读 |
+| `references/cases/chanwei-*.md` | 《滴天髓阐微》513 命例逐例精读：四柱、任氏判断、编号推理链、岁运应验、一字对照组。用 `scripts/find_cases.py` 查，不要整份读 |
+| `references/sources/` | 原文：`full/` 下是 9 部全文（滴天髓阐微、子平真诠评注、穷通宝鉴、渊海子平、三命通会、神峰通考、命理探源、千里命稿、李虚中命书，殆知阁本），外层是各书关键篇节录。**引用前到这里 grep 核对原句** |
 | `references/quick-tables.md` | v1 二手速查表（干支、藏干、神煞、纳音、类象），只作速查，已标出错误 |
 
 ## 流程
@@ -55,6 +57,17 @@ python3 ~/.claude/skills/bazi-analysis/scripts/paipan.py 1998-08-02 07:13 女 --
 
 三派回答的是三个问题：格局定结构和天花板，扶抑定日主能否承受这个结构，调候定气候顺不顺。**古籍没有给出三者谁优先的总规则**（foundations §3）。所以要写出：三者在本盘是否一致；不一致时我采哪家、依据是哪句原文、换一家会差在哪。
 
+### 4.5 找相似命例对照（任铁樵一字对照法）
+
+```bash
+python3 ~/.claude/skills/bazi-analysis/scripts/find_cases.py 戊寅 己未 辛巳 壬辰   # 相似盘
+python3 ~/.claude/skills/bazi-analysis/scripts/find_cases.py --tag 从弱            # 按方法查
+python3 ~/.claude/skills/bazi-analysis/scripts/find_cases.py --id 142              # 读某例
+```
+
+- 取前 3–5 个相似例读推理链，找出它和本盘差在哪几个字，再说明这几个字为什么会让结论相同或不同
+- 引用时写「参《阐微》#id」。古例里的富贵层次是清代的标准（科第、官阶），讲给用户时要翻译成现代含义
+
 ### 5. 病药、做功、六亲
 
 - 神峰病药说：「有病方为贵，无伤不是奇」。找出本盘的病和药
@@ -82,6 +95,7 @@ python3 ~/.claude/skills/bazi-analysis/scripts/paipan.py 1998-08-02 07:13 女 --
 
 ## 已知缺口（如实说明，后续可以补）
 
-- 任铁樵《阐微》逐条注文和命例只取到部分（sources 里有 daizhige 版），徐乐吾逐句评注大多缺失
+- 《阐微》513 命例已逐例精读；徐乐吾逐句评注大多缺失（子平真诠评注殆知阁本只留两段徐注）
+- 命例笔记由模型精读原文写成，原文有 OCR 残字处已标「原文残」，关键引文仍要回 `sources/full/滴天髓阐微.md` 核对
 - 盲派没有前现代文献，可信度低于古籍
 - ctext.org 禁止抓取，《五行大义》部分原句待核（foundations 末尾有待核清单）
