@@ -20,13 +20,15 @@ if a.lng is not None:
     eot = 9.87 * math.sin(2 * B) - 7.53 * math.cos(B) - 1.5 * math.sin(B)  # 均时差(分钟)
     off = (a.lng - 120) * 4 + eot
     dt += datetime.timedelta(minutes=off)
+    if a.lng is None: pass
     print(f"真太阳时校正: 经度{a.lng} → {off:+.0f} 分钟 → {dt:%Y-%m-%d %H:%M}")
 s = Solar.fromYmdHms(dt.year, dt.month, dt.day, dt.hour, dt.minute, 0)
 l = s.getLunar(); e = l.getEightChar(); e.setSect(a.sect)
 print(f"公历 {s.toYmdHms()}  农历 {l.toString()}  节气区间: {l.getPrevJieQi(True).getName()} {l.getPrevJieQi(True).getSolar().toYmdHms()} → {l.getNextJieQi(True).getName()} {l.getNextJieQi(True).getSolar().toYmdHms()}")
 mins = dt.hour * 60 + dt.minute
-if abs(mins % 120 - 60) <= 5:
-    print("⚠ 出生时间距时辰交界 ≤5 分钟，时柱可能有误，两柱都排出来对照")
+gap = abs(mins % 120 - 60)
+if gap <= 15:
+    print(f"⚠ 真太阳时距时辰交界仅 {gap} 分钟：经度差 0.25°≈1 分钟、登记时间常取整，时柱不可靠。必须两柱并排分析，问区县并用定时题（性格/事件）定时")
 cols = [('年', e.getYear(), e.getYearShiShenGan(), e.getYearHideGan(), e.getYearShiShenZhi(), e.getYearDiShi(), e.getYearNaYin()),
         ('月', e.getMonth(), e.getMonthShiShenGan(), e.getMonthHideGan(), e.getMonthShiShenZhi(), e.getMonthDiShi(), e.getMonthNaYin()),
         ('日', e.getDay(), '日主', e.getDayHideGan(), e.getDayShiShenZhi(), e.getDayDiShi(), e.getDayNaYin()),
